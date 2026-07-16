@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --border: #e8e9ed;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --teal: #9ccd2a;
+  --tl: #f4f9e6;
+  --red: #e24b4a;
+  --rs: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(156, 205, 42, 0.12), transparent 35%),
+    linear-gradient(180deg, #09101b 0%, #11171f 100%);
+  color: var(--text);
+}
+
+.login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.18);
+  padding: 32px;
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin: 0 auto 18px auto;
+  font-size: 26px;
+}
+
+.login-card h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.login-card p {
+  margin-bottom: 26px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.role-box {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.role-opt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: #fafafa;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-opt:hover,
+.role-opt.sel {
+  border-color: var(--teal);
+  background: var(--tl);
+}
+
+.role-opt i {
+  font-size: 26px;
+  color: var(--muted);
+}
+
+.role-opt.sel i {
+  color: var(--teal);
+}
+
+.role-info h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.role-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fmb {
+  margin-bottom: 18px;
+}
+
+.flabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input[type="text"], input[type="password"], select, textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f5f7fb;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-p {
+  background: var(--teal);
+  color: #fff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Feedback section styles */
+.patient-feedback-showcase {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.feedback-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.feedback-list::-webkit-scrollbar {
+  width: 4px;
+}
+.feedback-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+.feedback-item {
+  background: #f8f9fb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+.feedback-item:hover {
+  transform: translateY(-2px);
+}
+.feedback-item-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.feedback-item-name {
+  font-weight: 700;
+  color: var(--text);
+}
+.feedback-item-stars {
+  color: #fbbf24;
+  font-size: 11px;
+}
+.feedback-item-comment {
+  color: var(--muted);
+  line-height: 1.4;
+  font-style: italic;
+}
+.feedback-item-date {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Dark Theme Variables for Login Page */
+body.dark-theme {
+  --bg: #09101b;
+  --surface: #11171f;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --tl: rgba(29, 158, 117, 0.15);
+}
+
+body.dark-theme input[type="text"],
+body.dark-theme input[type="password"],
+body.dark-theme textarea,
+body.dark-theme select {
+  background: #09101b;
+  border-color: #1e293b;
+  color: #f8fafc;
+}
+
+body.dark-theme .login-card {
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+  border: 1px solid #1e293b;
+}
+
+body.dark-theme .role-opt {
+  background: #11171f;
+  border-color: #1e293b;
+}
+
+body.dark-theme .role-opt:hover {
+  background: #1e293b;
+}
+
+body.dark-theme .role-opt.sel {
+  background: rgba(29, 158, 117, 0.12);
+  border-color: var(--teal);
+}
+
+body.dark-theme .feedback-item {
+  background: #09101b;
+  border-color: #1e293b;
+}
+
+body.dark-theme .btn-ghost {
+  border-color: #1e293b;
+}
+
+
